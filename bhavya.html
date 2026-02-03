@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Bhavya ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  width:340px;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:#fff;
+  margin-right:20px;
+}
+
+#no{
+  background:#444;
+  color:#fff;
+  position:absolute;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:20px;
+  animation: floatUp linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{
+    transform: translateY(0) scale(1);
+    opacity:0.9;
+  }
+  to{
+    transform: translateY(-110vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💖 Bhavya 💖</h2>
+  <p>Will you be my Valentine?</p>
+
+  <button id="yes" onclick="yesClicked()">YES</button>
+  <button id="no">NO</button>
+  <br><br>
+
+  <!-- Optional Music Toggle -->
+  <button onclick="toggleMusic()">🎶 Play Music</button>
+</div>
+
+<!-- ⚠️ IMPORTANT:
+Replace music.mp3 with your own uploaded audio file
+because I can't embed copyrighted songs directly.
+-->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* YES CLICK */
+function yesClicked(){
+  alert("Yayyy Bhavya!!! ❤️ I knew it 😍");
+}
+
+/* RUNAWAY NO BUTTON */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 260;
+  const y = Math.random() * 140;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* FLOATING HEARTS */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},7000);
+}
+setInterval(createHeart,400);
+
+/* MUSIC CONTROL */
+const music = document.getElementById("bgMusic");
+let playing=false;
+
+function toggleMusic(){
+  if(!playing){
+    music.play();
+    playing=true;
+  }else{
+    music.pause();
+    playing=false;
+  }
+}
+</script>
+
+</body>
+</html>
